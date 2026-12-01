@@ -1,0 +1,6 @@
+title: متجر تجريبي
+lang: ar
+baseurl: /demo-shop
+collections:
+  products:
+    output: false
