@@ -1,0 +1,23 @@
+---
+---
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر تجريبي</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Tahoma,system-ui,sans-serif;background:#faf6f1;color:#2b2327;line-height:1.7}
+header{padding:26px 18px;text-align:center;background:#2f5d4a;color:#fff}header h1{font-size:26px}
+main{max-width:720px;margin:auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.c img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.c div{padding:12px}
+.c b{display:block}.c small{color:#7a6e72}.p{color:#c2577a;font-weight:800;margin-top:6px}
+.c.o{opacity:.55}.c.o .p:after{content:" · غير متوفر";color:#999;font-weight:400}
+footer{text-align:center;padding:20px;color:#8a7e82;font-size:13px}
+</style></head><body>
+<header><h1>متجر تجريبي</h1></header>
+<main>
+{% for p in site.products %}
+<div class="c{% unless p.available %} o{% endunless %}">{% if p.photo %}<img src="{{ p.photo | relative_url }}" alt="{{ p.name }}">{% endif %}<div><b>{{ p.name }}</b><small>{{ p.description }}</small><div class="p">{{ p.price }} ر.س</div></div></div>
+{% endfor %}
+</main>
+<footer>نموذج تصميم موقع تجريبي</footer>
+</body></html>
